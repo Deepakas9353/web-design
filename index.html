@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xyz.com - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Top Header: Brand, Shop Name, Time -->
+        <header class="main-header">
+            <div class="header-left">
+                <div class="brand">
+                    <span class="material-icons" style="font-size: 28px;">layers</span>
+                    xyz.com
+                </div>
+            </div>
+
+            <div class="shop-info-center">
+                <div class="shop-title-row">
+                    <div class="shop-title">VENKATESHWARA ABCD SHOP</div>
+                    <button class="qr-icon-btn" onclick="openQrModal()" title="Show Shop QR">
+                        <span class="material-icons">qr_code_2</span>
+                    </button>
+                    <button class="qr-icon-btn" onclick="downloadQrCode()" title="Download QR">
+                        <span class="material-icons">download</span>
+                    </button>
+                </div>
+                <div class="shop-code">Shop Code: <span class="code-val">XPCO9353</span></div>
+            </div>
+
+            <div class="header-right">
+                <div class="datetime" id="datetime-display">Loading date...</div>
+            </div>
+        </header>
+
+        <!-- Sub-Header: Navigation Tabs + Search -->
+        <div class="sub-header">
+            <nav class="nav-tabs">
+                <div class="nav-item active" onclick="switchTab('dashboard')">
+                    <span class="material-icons">dashboard</span>
+                    Dashboard
+                </div>
+                <div class="nav-item" onclick="switchTab('printout')">
+                    <span class="material-icons">print</span>
+                    Printout
+                </div>
+                <div class="nav-item" onclick="switchTab('profile')">
+                    <span class="material-icons">person</span>
+                    Profile
+                </div>
+            </nav>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <span class="material-icons search-icon">search</span>
+                <input type="text" id="global-search" placeholder="Search anything..." onkeyup="filterContent()">
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- Left Sidebar: Ads Space -->
+            <aside class="ads-sidebar">
+                <!-- Banner Ad (Scrolling) -->
+                <div class="banner-ad-wrapper">
+                    <div class="banner-track">
+                        <!-- Slide 1 -->
+                        <div class="banner-slide">
+                            <span class="material-icons banner-icon">print</span>
+                            <div class="banner-title">Premium Prints</div>
+                            <div class="banner-desc">Get 20% off color prints</div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="banner-slide">
+                            <span class="material-icons banner-icon">photo_album</span>
+                            <div class="banner-title">Custom Binding</div>
+                            <div class="banner-desc">Professional finishes</div>
+                        </div>
+                        <!-- Slide 1 Repeat (For Loop) -->
+                        <div class="banner-slide">
+                            <span class="material-icons banner-icon">print</span>
+                            <div class="banner-title">Premium Prints</div>
+                            <div class="banner-desc">Get 20% off color prints</div>
+                        </div>
+                        <!-- Slide 2 Repeat -->
+                        <div class="banner-slide">
+                            <span class="material-icons banner-icon">photo_album</span>
+                            <div class="banner-title">Custom Binding</div>
+                            <div class="banner-desc">Professional finishes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Ad Placeholder -->
+                <div class="video-ad-placeholder">
+                    <div class="video-label">Ad</div>
+                    <div class="play-button">
+                        <span class="material-icons">play_arrow</span>
+                    </div>
+                    <!-- Optional: Background image for thumb -->
+                    <img src="https://via.placeholder.com/260x200/000000/FFFFFF?text=Product+Demo"
+                        style="position: absolute; top:0; left:0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; z-index: 1;"
+                        alt="Ad Thumb">
+                </div>
+
+                <!-- Vertical Ad Unit 1 (Static Image) -->
+                <div class="ad-unit-vertical">
+                    <div class="ad-badge">Sponsored</div>
+                    <img src="https://via.placeholder.com/260x300/e2e8f0/64748b?text=Stationery+Sale"
+                        alt="Stationery Ad">
+                </div>
+
+                <!-- Vertical Ad Unit 2 (Text/Coupon) -->
+                <div class="ad-unit-coupon">
+                    <div class="coupon-content">
+                        <h4>Limited Time Offer</h4>
+                        <div class="coupon-code">SAVE20</div>
+                        <p>Use code at checkout</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="page-header">
+                        <h2>Dashboard Overview</h2>
+                    </div>
+
+                    <div class="scrollable-content">
+                        <div class="stats-grid search-target">
+                            <div class="stat-card">
+                                <div class="stat-header-row">
+                                    <h3>Total Revenue</h3>
+                                    <button class="ai-reveal-btn" onclick="toggleStat(this)" title="Reveal Value">
+                                        <span class="material-icons">visibility</span>
+                                    </button>
+                                </div>
+                                <p class="stat-value hidden-stat">
+                                    <span class="masked-content">$24,500</span>
+                                </p>
+                                <span class="stat-trend positive">
+                                    <span class="material-icons" style="font-size: 16px;">arrow_upward</span>
+                                    12.5% vs last week
+                                </span>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-header-row">
+                                    <h3>Active Orders</h3>
+                                    <button class="ai-reveal-btn" onclick="toggleStat(this)" title="Reveal Value">
+                                        <span class="material-icons">visibility</span>
+                                    </button>
+                                </div>
+                                <p class="stat-value hidden-stat">
+                                    <span class="masked-content">1,240</span>
+                                </p>
+                                <span class="stat-trend positive">
+                                    <span class="material-icons" style="font-size: 16px;">arrow_upward</span>
+                                    8.2% vs last week
+                                </span>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-header-row">
+                                    <h3>Avg. Order Value</h3>
+                                    <button class="ai-reveal-btn" onclick="toggleStat(this)" title="Reveal Value">
+                                        <span class="material-icons">visibility</span>
+                                    </button>
+                                </div>
+                                <p class="stat-value hidden-stat">
+                                    <span class="masked-content">$85.20</span>
+                                </p>
+                                <span class="stat-trend negative">
+                                    <span class="material-icons" style="font-size: 16px;">arrow_downward</span>
+                                    1.5% vs last week
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="charts-container search-target">
+                            <div class="chart-box">
+                                <h3>Revenue Trends</h3>
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                            <div class="chart-box">
+                                <h3>Sales Distribution</h3>
+                                <canvas id="productChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="reports-container search-target">
+                            <h3>Latest Transactions</h3>
+                            <div class="table-wrapper">
+                                <table id="reports-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Transaction ID</th>
+                                            <th>Product / Service</th>
+                                            <th>Date Submitted</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#TRX-8854</td>
+                                            <td>Premium Business Cards</td>
+                                            <td>Oct 24, 2023</td>
+                                            <td>$125.00</td>
+                                            <td><span class="status completed">Completed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#TRX-8855</td>
+                                            <td>A3 Color Posters (x50)</td>
+                                            <td>Oct 24, 2023</td>
+                                            <td>$240.50</td>
+                                            <td><span class="status new">Processing</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#TRX-8856</td>
+                                            <td>Binding Services</td>
+                                            <td>Oct 23, 2023</td>
+                                            <td>$45.00</td>
+                                            <td><span class="status completed">Delivered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#TRX-8857</td>
+                                            <td>Marketing Flyers</td>
+                                            <td>Oct 23, 2023</td>
+                                            <td>$89.00</td>
+                                            <td><span class="status new">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#TRX-8858</td>
+                                            <td>Office Supplies Bundle</td>
+                                            <td>Oct 22, 2023</td>
+                                            <td>$150.00</td>
+                                            <td><span class="status completed">Shipped</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Printout Section -->
+                <section id="printout" class="content-section">
+                    <div class="page-header">
+                        <h2>Print Requests</h2>
+                    </div>
+                    <div class="scrollable-content">
+                        <div class="empty-state">
+                            <span class="material-icons"
+                                style="font-size: 64px; margin-bottom: 20px; color: #cbd5e1;">print_disabled</span>
+                            <h2>No Print Jobs Available</h2>
+                            <p>Your print queue is currently empty. Start a new job to see it here.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile" class="content-section">
+                    <div class="page-header">
+                        <h2>User Profile</h2>
+                    </div>
+                    <div class="scrollable-content">
+                        <div class="profile-container">
+                            <div class="profile-header-banner"></div>
+                            <div class="profile-content">
+                                <div class="profile-main-info">
+                                    <div class="profile-avatar">
+                                        <div>DA</div>
+                                    </div>
+                                    <div class="profile-text">
+                                        <h3>Deepak Admin</h3>
+                                        <p>Administrator &bull; deepak@xyz.com</p>
+                                    </div>
+                                </div>
+
+                                <div class="profile-details-grid">
+                                    <div class="detail-group">
+                                        <label>Full Name</label>
+                                        <div class="value">Deepak Admin</div>
+                                    </div>
+                                    <div class="detail-group">
+                                        <label>Email Address</label>
+                                        <div class="value">deepak@xyz.com</div>
+                                    </div>
+                                    <div class="detail-group">
+                                        <label>Role</label>
+                                        <div class="value">Super Admin</div>
+                                    </div>
+                                    <div class="detail-group">
+                                        <label>Member Since</label>
+                                        <div class="value">January 15, 2023</div>
+                                    </div>
+                                    <div class="detail-group">
+                                        <label>Location</label>
+                                        <div class="value">New York, USA</div>
+                                    </div>
+                                    <div class="detail-group">
+                                        <label>Phone</label>
+                                        <div class="value">+1 (555) 123-4567</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+    <!-- QR Code Modal -->
+    <div id="qr-modal" class="modal-overlay">
+        <div class="modal-content compact-preview">
+            <button class="close-modal" onclick="closeQrModal()">
+                <span class="material-icons">close</span>
+            </button>
+            <h3 class="qr-modal-title">Shop QR Code</h3>
+            <div class="qr-image-container">
+                <img id="shop-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=XPCO9353"
+                    alt="Shop QR Code">
+            </div>
+            <div class="qr-modal-footer">
+                <button class="modal-download-btn" onclick="downloadQrCode()" title="Download Image">
+                    <span class="material-icons">download</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
